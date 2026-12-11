@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClinicalLab EMR — Phlebotomy Training Chart</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===================== TOP CLINICAL NAV ===================== -->
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 2.5c-3.2 4.3-6 7.7-6 11.1a6 6 0 0 0 12 0c0-3.4-2.8-6.8-6-11.1z"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">ClinicalLab EMR <span class="brand-sub">— Phlebotomy Training Chart</span></div>
+        <div class="brand-meta">Training environment · Mock patients · Fictional data only</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-ghost" id="btn-reset" aria-haspopup="true" aria-expanded="false">
+        <span aria-hidden="true">↺</span> Reset Chart <span aria-hidden="true" class="caret">▾</span>
+      </button>
+      <div class="menu" id="reset-menu" role="menu" hidden>
+        <button type="button" role="menuitem" data-reset="current">Reset Current Patient</button>
+        <button type="button" role="menuitem" data-reset="all">Reset All Patients</button>
+        <hr>
+        <button type="button" role="menuitem" data-reset="demo">Load Demo Completed Chart (Instructor)</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-instructor" aria-pressed="false" aria-controls="scoring-drawer">
+        <span aria-hidden="true">☑</span> Instructor Scoring
+      </button>
+    </div>
+  </div>
+
+  <!-- Patient tabs -->
+  <nav class="patient-tabs" role="tablist" aria-label="Patients" id="patient-tabs"></nav>
+</header>
+
+<!-- ===================== CHART ===================== -->
+<main id="chart" class="chart" tabindex="-1"></main>
+
+<footer class="footer">
+  ClinicalLab EMR Phlebotomy Training Chart · Entries are saved automatically in this browser · For classroom use only — contains no real patient information.
+</footer>
+
+<!-- ===================== INSTRUCTOR SCORING DRAWER ===================== -->
+<aside id="scoring-drawer" class="drawer" aria-label="Instructor scoring checklist" hidden>
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-kicker">Instructor Mode</div>
+      <h2>Scoring Checklist</h2>
+    </div>
+    <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="Close scoring checklist">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<!-- ===================== MODALS ===================== -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title">Confirm</h2>
+    <p id="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button>
+      <button type="button" class="btn btn-danger" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="summary-backdrop" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+    <h2 id="summary-title">Grade Summary</h2>
+    <textarea id="summary-text" class="summary-text" readonly aria-label="Grade summary text"></textarea>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="summary-close">Close</button>
+      <button type="button" class="btn btn-secondary" id="summary-copy">Copy to Clipboard</button>
+      <button type="button" class="btn btn-primary" id="summary-print">Print</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Printable grade report (print only) -->
+<div id="print-report" class="print-report"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
